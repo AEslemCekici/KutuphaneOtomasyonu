@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Kutuphane.Business/Kutuphane.Business.csproj" />
+  <Project Path="Kutuphane.DataAccess/Kutuphane.DataAccess.csproj" />
+  <Project Path="Kutuphane.Entities/Kutuphane.Entities.csproj" />
+  <Project Path="Kutuphane.UI/Kutuphane.UI.csproj" />
+</Solution>
