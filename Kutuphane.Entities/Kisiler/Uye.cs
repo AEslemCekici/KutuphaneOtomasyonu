@@ -15,4 +15,9 @@ public abstract class Uye : Kisi, IPasifeAlinabilir
     public abstract int OduncLimiti { get; }
     public abstract int OduncSuresiGun { get; }
     public abstract int UzatmaHakki { get; }
+
+    // İlişkiler
+    public ICollection<OduncIslemi> OduncIslemleri { get; set; } = new List<OduncIslemi>();
+    public ICollection<Rezervasyon> Rezervasyonlar { get; set; } = new List<Rezervasyon>();
+    public ICollection<Ceza> Cezalar { get; set; } = new List<Ceza>();
 }
