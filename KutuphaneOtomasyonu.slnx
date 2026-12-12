@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Çözüm Öğeleri/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="Kutuphane.Business/Kutuphane.Business.csproj" />
   <Project Path="Kutuphane.DataAccess/Kutuphane.DataAccess.csproj" />
   <Project Path="Kutuphane.Entities/Kutuphane.Entities.csproj" />
