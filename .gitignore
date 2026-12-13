@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Gizli ayarlar (bağlantı cümlesi, API anahtarı) - GitHub'a yüklenmez
+appsettings.json
