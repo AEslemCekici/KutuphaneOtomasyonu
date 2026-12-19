@@ -1,0 +1,186 @@
+﻿using DevExpress.Utils;
+using DevExpress.XtraBars;
+using DevExpress.XtraBars.Docking2010;
+using DevExpress.XtraBars.Docking2010.Views.Tabbed;
+using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
+using Kutuphane.Business;
+
+namespace Kutuphane.UI;
+
+/// <summary>Ribbon menülü, ekranları sekme olarak açan ana pencere.</summary>
+public class AnaForm : RibbonForm
+{
+    private readonly RibbonControl _ribbon = new();
+    private readonly RibbonStatusBar _durumCubugu = new();
+    private readonly DocumentManager _belgeYoneticisi = new();
+    private readonly RibbonPage _yonetimSayfasi = new("Yönetim");
+
+    /// <summary>Kullanıcı "Çıkış Yap" dediyse true olur; Program giriş ekranına döner.</summary>
+    public bool OturumKapatildi { get; private set; }
+
+    public AnaForm()
+    {
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
+
+        Text = "Kütüphane Otomasyonu";
+        WindowState = FormWindowState.Maximized;
+        MinimumSize = new Size(1000, 650);
+        IsMdiContainer = true;
+
+        RibbonuOlustur();
+        DurumCubugunuOlustur();
+
+        Controls.Add(_durumCubugu);
+        Controls.Add(_ribbon);
+        Ribbon = _ribbon;
+        StatusBar = _durumCubugu;
+
+        // Ekranlar sekme olarak açılır.
+        _belgeYoneticisi.MdiParent = this;
+        _belgeYoneticisi.View = new TabbedView();
+
+        // Yönetim sayfası sadece yöneticiye görünür.
+        _yonetimSayfasi.Visible = Oturum.YoneticiMi;
+
+        FormClosing += AnaForm_FormClosing;
+    }
+
+    // ---------------- Ribbon menü ----------------
+
+    private void RibbonuOlustur()
+    {
+        _ribbon.ShowApplicationButton = DefaultBoolean.False;
+        _ribbon.ToolbarLocation = RibbonQuickAccessToolbarLocation.Hidden;
+
+        // Kütüphane sayfası
+        var kutuphaneSayfasi = new RibbonPage("Kütüphane");
+
+        var grpKitap = new RibbonPageGroup("Kitap İşlemleri");
+        grpKitap.ItemLinks.Add(Dugme("Kitaplar", (s, e) => Yakinda("Kitaplar")));
+        grpKitap.ItemLinks.Add(Dugme("Kategoriler", (s, e) => Yakinda("Kategoriler")));
+        grpKitap.ItemLinks.Add(Dugme("Yazarlar", (s, e) => Yakinda("Yazarlar")));
+        grpKitap.ItemLinks.Add(Dugme("Yayınevleri", (s, e) => Yakinda("Yayınevleri")));
+
+        var grpUye = new RibbonPageGroup("Üye İşlemleri");
+        grpUye.ItemLinks.Add(Dugme("Üyeler", (s, e) => Yakinda("Üyeler")));
+
+        kutuphaneSayfasi.Groups.Add(grpKitap);
+        kutuphaneSayfasi.Groups.Add(grpUye);
+
+        // İşlemler sayfası
+        var islemlerSayfasi = new RibbonPage("İşlemler");
+
+        var grpOdunc = new RibbonPageGroup("Ödünç");
+        grpOdunc.ItemLinks.Add(Dugme("Ödünç Ver", (s, e) => Yakinda("Ödünç Ver")));
+        grpOdunc.ItemLinks.Add(Dugme("İade Al / Uzat", (s, e) => Yakinda("İade Al / Uzat")));
+
+        var grpTakip = new RibbonPageGroup("Takip");
+        grpTakip.ItemLinks.Add(Dugme("Rezervasyonlar", (s, e) => Yakinda("Rezervasyonlar")));
+        grpTakip.ItemLinks.Add(Dugme("Cezalar", (s, e) => Yakinda("Cezalar")));
+
+        islemlerSayfasi.Groups.Add(grpOdunc);
+        islemlerSayfasi.Groups.Add(grpTakip);
+
+        // Raporlar sayfası
+        var raporlarSayfasi = new RibbonPage("Raporlar ve Asistan");
+
+        var grpRapor = new RibbonPageGroup("Raporlar");
+        grpRapor.ItemLinks.Add(Dugme("Ana Sayfa", (s, e) => Yakinda("Ana Sayfa")));
+        grpRapor.ItemLinks.Add(Dugme("Raporlar", (s, e) => Yakinda("Raporlar")));
+
+        var grpAsistan = new RibbonPageGroup("Yapay Zeka");
+        grpAsistan.ItemLinks.Add(Dugme("Kitap Asistanı", (s, e) => Yakinda("Kitap Asistanı")));
+
+        raporlarSayfasi.Groups.Add(grpRapor);
+        raporlarSayfasi.Groups.Add(grpAsistan);
+
+        // Yönetim sayfası (sadece yönetici)
+        var grpYonetim = new RibbonPageGroup("Sistem");
+        grpYonetim.ItemLinks.Add(Dugme("Personel", (s, e) => Yakinda("Personel")));
+        grpYonetim.ItemLinks.Add(Dugme("Ayarlar", (s, e) => Yakinda("Ayarlar")));
+        _yonetimSayfasi.Groups.Add(grpYonetim);
+
+        _ribbon.Pages.Add(kutuphaneSayfasi);
+        _ribbon.Pages.Add(islemlerSayfasi);
+        _ribbon.Pages.Add(raporlarSayfasi);
+        _ribbon.Pages.Add(_yonetimSayfasi);
+
+        // Sağ üstte "Çıkış Yap"
+        _ribbon.PageHeaderItemLinks.Add(Dugme("Çıkış Yap", CikisYap_Click, buyuk: false));
+    }
+
+    private BarButtonItem Dugme(string baslik, ItemClickEventHandler tiklama, bool buyuk = true)
+    {
+        var dugme = new BarButtonItem { Caption = baslik };
+        if (buyuk)
+            dugme.RibbonStyle = RibbonItemStyles.Large;
+        dugme.ItemClick += tiklama;
+        _ribbon.Items.Add(dugme);
+        return dugme;
+    }
+
+    // ---------------- Durum çubuğu ----------------
+
+    private void DurumCubugunuOlustur()
+    {
+        _durumCubugu.Ribbon = _ribbon;
+
+        string rol = Oturum.YoneticiMi ? "Yönetici" : "Görevli";
+        var kullanici = new BarStaticItem { Caption = $"Kullanıcı: {Oturum.AktifPersonel?.AdSoyad} ({rol})" };
+        var tarih = new BarStaticItem
+        {
+            Caption = DateTime.Now.ToString("dd MMMM yyyy, dddd"),
+            Alignment = BarItemLinkAlignment.Right
+        };
+
+        _ribbon.Items.Add(kullanici);
+        _ribbon.Items.Add(tarih);
+        _durumCubugu.ItemLinks.Add(kullanici);
+        _durumCubugu.ItemLinks.Add(tarih);
+    }
+
+    // ---------------- Ekran açma ----------------
+
+    /// <summary>
+    /// İstenen ekranı sekme olarak açar; zaten açıksa yenisini açmaz, o sekmeye geçer.
+    /// </summary>
+    public void EkranAc<TForm>() where TForm : XtraForm, new()
+    {
+        TForm? acikEkran = MdiChildren.OfType<TForm>().FirstOrDefault();
+        if (acikEkran is not null)
+        {
+            _belgeYoneticisi.View.ActivateDocument(acikEkran);
+            return;
+        }
+
+        var ekran = new TForm { MdiParent = this };
+        ekran.Show();
+    }
+
+    private static void Yakinda(string ekranAdi) =>
+        Mesaj.Bilgi($"'{ekranAdi}' ekranı sonraki adımlarda eklenecek.");
+
+    // ---------------- Çıkış ----------------
+
+    private void CikisYap_Click(object? sender, ItemClickEventArgs e)
+    {
+        if (!Mesaj.Onay("Oturumu kapatmak istiyor musunuz?"))
+            return;
+
+        new OturumServisi().CikisYap();
+        OturumKapatildi = true;
+        Close();
+    }
+
+    private void AnaForm_FormClosing(object? sender, FormClosingEventArgs e)
+    {
+        // "Çıkış Yap" ile kapanıyorsa tekrar sorma.
+        if (OturumKapatildi)
+            return;
+
+        if (!Mesaj.Onay("Programdan çıkmak istiyor musunuz?"))
+            e.Cancel = true;
+    }
+}

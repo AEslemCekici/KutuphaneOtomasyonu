@@ -28,14 +28,21 @@ namespace Kutuphane.UI
                 return;
             }
 
-            // Giriş yapılmazsa program kapanır.
-            using (var girisFormu = new GirisFormu())
+            // Giriş → Ana form → ("Çıkış Yap" denirse) tekrar giriş
+            while (true)
             {
-                if (girisFormu.ShowDialog() != DialogResult.OK)
+                using (var girisFormu = new GirisFormu())
+                {
+                    if (girisFormu.ShowDialog() != DialogResult.OK)
+                        return;
+                }
+
+                var anaForm = new AnaForm();
+                Application.Run(anaForm);
+
+                if (!anaForm.OturumKapatildi)
                     return;
             }
-
-            Application.Run(new Form1());
         }
     }
 }
