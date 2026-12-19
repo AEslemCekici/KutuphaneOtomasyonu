@@ -1,18 +1,40 @@
-﻿namespace Kutuphane.UI
+﻿using DevExpress.LookAndFeel;
+using Kutuphane.Business;
+
+namespace Kutuphane.UI
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            Kutuphane.Business.VeriBaslatici.Baslat();
+            // Görünüm: Windows 11 tarzı modern açık tema
+            UserLookAndFeel.Default.SetSkinStyle("WXI");
+
+            // Yakalanmayan hatalarda program çökmesin, kullanıcıya mesaj gösterilsin.
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) => Mesaj.HataGoster(e.Exception);
+
+            // Veritabanını hazırla
+            try
+            {
+                VeriBaslatici.Baslat();
+            }
+            catch (Exception ex)
+            {
+                Mesaj.Hata("Veritabanına bağlanılamadı. Program kapatılacak.\n\n" + ex.Message);
+                return;
+            }
+
+            // Giriş yapılmazsa program kapanır.
+            using (var girisFormu = new GirisFormu())
+            {
+                if (girisFormu.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+
             Application.Run(new Form1());
         }
     }
