@@ -12,7 +12,7 @@
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-
+            Kutuphane.Business.VeriBaslatici.Baslat();
             Application.Run(new Form1());
         }
     }
