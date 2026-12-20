@@ -13,10 +13,10 @@ public abstract class KayitServisi<T> : ServisTabani where T : BaseEntity
         Calistir(db => ListeSorgusu(new Repository<T>(db).Sorgu()).ToList());
 
     public T? Getir(int id) =>
-        Calistir(db => new Repository<T>(db).IdIleGetir(id));
+        Calistir(db => DetaySorgusu(new Repository<T>(db).Sorgu()).FirstOrDefault(x => x.Id == id));
 
     /// <summary>Id 0 ise yeni kayıt ekler, değilse günceller.</summary>
-    public void Kaydet(T varlik)
+    public virtual void Kaydet(T varlik)
     {
         Calistir(db =>
         {
@@ -51,6 +51,9 @@ public abstract class KayitServisi<T> : ServisTabani where T : BaseEntity
 
     /// <summary>Listede hangi kayıtların hangi sırayla görüneceği.</summary>
     protected virtual IQueryable<T> ListeSorgusu(IQueryable<T> sorgu) => sorgu;
+
+    /// <summary>Tek kayıt getirilirken birlikte yüklenecek ilişkili bilgiler.</summary>
+    protected virtual IQueryable<T> DetaySorgusu(IQueryable<T> sorgu) => sorgu;
 
     /// <summary>Kaydetmeden önce kontrol edilecek kurallar.</summary>
     protected virtual void Dogrula(T varlik, KutuphaneDbContext db)

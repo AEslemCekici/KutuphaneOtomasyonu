@@ -101,4 +101,5 @@ public class Kitap : BaseEntity, IPasifeAlinabilir
     // Hesaplanan bilgiler (veritabanında tutulmaz)
     public string YazarlarMetni => string.Join(", ", Yazarlar.Select(y => y.AdSoyad));
     public int RaftakiKopyaSayisi => Kopyalar.Count(k => k.Durum == KopyaDurumu.Rafta);
+    public int ToplamKopyaSayisi => Kopyalar.Count(k => k.Durum != KopyaDurumu.Kayip);
 }
