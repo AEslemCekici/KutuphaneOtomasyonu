@@ -58,7 +58,7 @@ public class AnaForm : RibbonForm
         var kutuphaneSayfasi = new RibbonPage("Kütüphane");
 
         var grpKitap = new RibbonPageGroup("Kitap İşlemleri");
-        grpKitap.ItemLinks.Add(Dugme("Kitaplar", (s, e) => Yakinda("Kitaplar")));
+        grpKitap.ItemLinks.Add(Dugme("Kitaplar", (s, e) => EkranAc<KitapListeFormu>()));
         grpKitap.ItemLinks.Add(Dugme("Kategoriler", (s, e) => EkranAc<KategoriListeFormu>()));
         grpKitap.ItemLinks.Add(Dugme("Yazarlar", (s, e) => EkranAc<YazarListeFormu>()));
         grpKitap.ItemLinks.Add(Dugme("Yayınevleri", (s, e) => EkranAc<YayineviListeFormu>()));

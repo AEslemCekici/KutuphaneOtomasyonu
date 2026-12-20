@@ -88,7 +88,7 @@ public abstract class ListeFormuTabani<T> : XtraForm where T : BaseEntity
         };
     }
 
-    private void DugmeEkle(string metin, EventHandler tiklama)
+    protected void DugmeEkle(string metin, EventHandler tiklama)
     {
         var dugme = new SimpleButton
         {
