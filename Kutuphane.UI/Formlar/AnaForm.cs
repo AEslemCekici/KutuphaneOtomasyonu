@@ -64,7 +64,7 @@ public class AnaForm : RibbonForm
         grpKitap.ItemLinks.Add(Dugme("Yayınevleri", (s, e) => EkranAc<YayineviListeFormu>()));
 
         var grpUye = new RibbonPageGroup("Üye İşlemleri");
-        grpUye.ItemLinks.Add(Dugme("Üyeler", (s, e) => Yakinda("Üyeler")));
+        grpUye.ItemLinks.Add(Dugme("Üyeler", (s, e) => EkranAc<UyeListeFormu>()));
 
         kutuphaneSayfasi.Groups.Add(grpKitap);
         kutuphaneSayfasi.Groups.Add(grpUye);

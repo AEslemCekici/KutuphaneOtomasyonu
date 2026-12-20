@@ -16,7 +16,7 @@ public abstract class DuzenlemeFormuTabani<T> : XtraForm where T : BaseEntity
     private readonly SimpleButton _btnKaydet = new() { Text = "Kaydet" };
     private readonly SimpleButton _btnIptal = new() { Text = "İptal" };
 
-    protected T Kayit { get; }
+    protected T Kayit { get; set; }
     protected LayoutControl Yerlesim { get; } = new() { Dock = DockStyle.Fill };
     protected bool YeniKayitMi => Kayit.Id == 0;
 
