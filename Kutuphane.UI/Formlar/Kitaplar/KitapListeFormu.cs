@@ -10,6 +10,8 @@ public class KitapListeFormu : ListeFormuTabani<Kitap>
 
     public KitapListeFormu() : base("Kitaplar")
     {
+        // Ata formdaki düğmelere ek olarak
+        DugmeEkle("Kopyalar", (s, e) => KopyalariAc());
     }
 
     protected override KayitServisi<Kitap> Servis => _servis;
@@ -32,4 +34,19 @@ public class KitapListeFormu : ListeFormuTabani<Kitap>
         new KitapDuzenlemeFormu(kayit, _servis);
 
     protected override string KayitAdi(Kitap kayit) => kayit.Ad;
+
+    private void KopyalariAc()
+    {
+        if (SeciliKayit is not Kitap kitap)
+        {
+            Mesaj.Uyari("Lütfen listeden bir kitap seçin.");
+            return;
+        }
+
+        using var form = new KopyaFormu(kitap.Id, kitap.Ad);
+        form.ShowDialog(this);
+
+        if (form.DegisiklikYapildi)
+            Yenile();
+    }
 }
