@@ -45,6 +45,7 @@ public class AnaForm : RibbonForm
         _yonetimSayfasi.Visible = Oturum.YoneticiMi;
 
         FormClosing += AnaForm_FormClosing;
+        Shown += (s, e) => EkranAc<AnaSayfaFormu>();
     }
 
     // ---------------- Ribbon menü ----------------
@@ -87,7 +88,7 @@ public class AnaForm : RibbonForm
         var raporlarSayfasi = new RibbonPage("Raporlar ve Asistan");
 
         var grpRapor = new RibbonPageGroup("Raporlar");
-        grpRapor.ItemLinks.Add(Dugme("Ana Sayfa", (s, e) => Yakinda("Ana Sayfa")));
+        grpRapor.ItemLinks.Add(Dugme("Ana Sayfa", (s, e) => EkranAc<AnaSayfaFormu>()));
         grpRapor.ItemLinks.Add(Dugme("Raporlar", (s, e) => Yakinda("Raporlar")));
 
         var grpAsistan = new RibbonPageGroup("Yapay Zeka");
