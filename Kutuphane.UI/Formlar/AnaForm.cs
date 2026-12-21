@@ -89,7 +89,7 @@ public class AnaForm : RibbonForm
 
         var grpRapor = new RibbonPageGroup("Raporlar");
         grpRapor.ItemLinks.Add(Dugme("Ana Sayfa", (s, e) => EkranAc<AnaSayfaFormu>()));
-        grpRapor.ItemLinks.Add(Dugme("Raporlar", (s, e) => Yakinda("Raporlar")));
+        grpRapor.ItemLinks.Add(Dugme("Raporlar", (s, e) => EkranAc<RaporlarFormu>()));
 
         var grpAsistan = new RibbonPageGroup("Yapay Zeka");
         grpAsistan.ItemLinks.Add(Dugme("Kitap Asistanı", (s, e) => Yakinda("Kitap Asistanı")));
