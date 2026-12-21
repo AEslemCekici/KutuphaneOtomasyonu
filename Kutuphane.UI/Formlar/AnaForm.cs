@@ -73,7 +73,7 @@ public class AnaForm : RibbonForm
         var islemlerSayfasi = new RibbonPage("İşlemler");
 
         var grpOdunc = new RibbonPageGroup("Ödünç");
-        grpOdunc.ItemLinks.Add(Dugme("Ödünç Ver", (s, e) => Yakinda("Ödünç Ver")));
+        grpOdunc.ItemLinks.Add(Dugme("Ödünç Ver", (s, e) => EkranAc<OduncVerFormu>()));
         grpOdunc.ItemLinks.Add(Dugme("İade Al / Uzat", (s, e) => Yakinda("İade Al / Uzat")));
 
         var grpTakip = new RibbonPageGroup("Takip");
