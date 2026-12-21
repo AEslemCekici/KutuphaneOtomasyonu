@@ -77,8 +77,8 @@ public class AnaForm : RibbonForm
         grpOdunc.ItemLinks.Add(Dugme("İade Al / Uzat", (s, e) => EkranAc<IadeFormu>()));
 
         var grpTakip = new RibbonPageGroup("Takip");
-        grpTakip.ItemLinks.Add(Dugme("Rezervasyonlar", (s, e) => Yakinda("Rezervasyonlar")));
-        grpTakip.ItemLinks.Add(Dugme("Cezalar", (s, e) => Yakinda("Cezalar")));
+        grpTakip.ItemLinks.Add(Dugme("Rezervasyonlar", (s, e) => EkranAc<RezervasyonFormu>()));
+        grpTakip.ItemLinks.Add(Dugme("Cezalar", (s, e) => EkranAc<CezaFormu>()));
 
         islemlerSayfasi.Groups.Add(grpOdunc);
         islemlerSayfasi.Groups.Add(grpTakip);
