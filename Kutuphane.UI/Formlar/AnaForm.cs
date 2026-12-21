@@ -98,8 +98,8 @@ public class AnaForm : RibbonForm
 
         // Yönetim sayfası (sadece yönetici)
         var grpYonetim = new RibbonPageGroup("Sistem");
-        grpYonetim.ItemLinks.Add(Dugme("Personel", (s, e) => Yakinda("Personel")));
-        grpYonetim.ItemLinks.Add(Dugme("Ayarlar", (s, e) => Yakinda("Ayarlar")));
+        grpYonetim.ItemLinks.Add(Dugme("Personel", (s, e) => EkranAc<PersonelListeFormu>()));
+        grpYonetim.ItemLinks.Add(Dugme("Ayarlar", (s, e) => EkranAc<AyarFormu>()));
         _yonetimSayfasi.Groups.Add(grpYonetim);
 
         _ribbon.Pages.Add(kutuphaneSayfasi);
