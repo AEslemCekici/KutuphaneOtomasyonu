@@ -12,6 +12,7 @@ namespace Kutuphane.UI
 
             // Görünüm: Windows 11 tarzı modern açık tema
             UserLookAndFeel.Default.SetSkinStyle("WXI");
+            TurkceYerellestirme.Uygula();
 
             // Yakalanmayan hatalarda program çökmesin, kullanıcıya mesaj gösterilsin.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
