@@ -11,7 +11,7 @@ public class AnaSayfaFormu : XtraForm
 {
     private readonly RaporServisi _servis = new();
     private readonly PanelControl _ustBar = new() { Dock = DockStyle.Top, Height = 48 };
-    private readonly TableLayoutPanel _kutular = new() { Dock = DockStyle.Top, Height = 110, ColumnCount = 7, RowCount = 1, Padding = new Padding(6) };
+    private readonly TableLayoutPanel _kutular = new() { Dock = DockStyle.Top, Height = 120, ColumnCount = 7, RowCount = 1, Padding = new Padding(6) };
     private readonly TableLayoutPanel _grafikler = new() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Padding = new Padding(6) };
 
     public AnaSayfaFormu()
@@ -37,6 +37,7 @@ public class AnaSayfaFormu : XtraForm
         // Kutular: 7 eşit sütun
         for (int i = 0; i < 7; i++)
             _kutular.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F / 7));
+        _kutular.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         // Grafikler: 2x2 ızgara
         _grafikler.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
@@ -127,6 +128,12 @@ public class AnaSayfaFormu : XtraForm
             seri.Label.TextPattern = "{A}: {V}";
 
         grafik.Series.Add(seri);
+        // Sayılar tam sayı olduğu için eksen 1'er 1'er artsın (0,5 gibi değerler çıkmasın)
+        if (grafik.Diagram is XYDiagram diyagram)
+        {
+            diyagram.AxisY.NumericScaleOptions.AutoGrid = false;
+            diyagram.AxisY.NumericScaleOptions.GridSpacing = 1;
+        }
         grafik.Titles.Add(new ChartTitle { Text = baslik });
         grafik.Legend.Visibility = tur == ViewType.Pie ? DefaultBoolean.True : DefaultBoolean.False;
         return grafik;
