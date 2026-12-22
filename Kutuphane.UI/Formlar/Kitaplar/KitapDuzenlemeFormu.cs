@@ -22,7 +22,7 @@ public class KitapDuzenlemeFormu : DuzenlemeFormuTabani<Kitap>
     public KitapDuzenlemeFormu(Kitap kayit, KitapServisi servis)
         : base(kayit, servis, "Kitap")
     {
-        ClientSize = new Size(560, 520);
+        ClientSize = new Size(560, 640);
     }
 
     protected override void AlanlariOlustur()

@@ -24,7 +24,7 @@ public class GeminiServisi : IYapayZekaServisi
         var govde = new
         {
             contents = new[] { new { parts = new[] { new { text = istem } } } },
-            generationConfig = new { responseMimeType = "application/json", temperature = 0.3 }
+            generationConfig = new { responseMimeType = "application/json" }
         };
 
         for (int deneme = 1; ; deneme++)
