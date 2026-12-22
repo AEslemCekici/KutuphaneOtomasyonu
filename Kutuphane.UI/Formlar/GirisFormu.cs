@@ -18,6 +18,7 @@ public class GirisFormu : XtraForm
         AutoScaleMode = AutoScaleMode.Dpi;
 
         Text = "Kütüphane Otomasyonu - Giriş";
+        IconOptions.SvgImage = Simgeler.Bul("book", "bo_product");
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;

@@ -25,6 +25,7 @@ public class AnaForm : RibbonForm
         AutoScaleMode = AutoScaleMode.Dpi;
 
         Text = "Kütüphane Otomasyonu";
+        IconOptions.SvgImage = Simgeler.Bul("book", "bo_product");
         WindowState = FormWindowState.Maximized;
         MinimumSize = new Size(1000, 650);
         IsMdiContainer = true;
@@ -112,11 +113,35 @@ public class AnaForm : RibbonForm
         _ribbon.PageHeaderItemLinks.Add(Dugme("Çıkış Yap", CikisYap_Click, buyuk: false));
     }
 
+    /// <summary>Düğme adı → simge için denenecek anahtar kelimeler (sırayla).</summary>
+    private static readonly Dictionary<string, string[]> DugmeSimgeleri = new()
+    {
+        ["Kitaplar"] = new[] { "book", "bo_product" },
+        ["Kategoriler"] = new[] { "bo_category", "category", "tag" },
+        ["Yazarlar"] = new[] { "bo_employee", "employee", "user" },
+        ["Yayınevleri"] = new[] { "bo_organization", "organization", "building" },
+        ["Üyeler"] = new[] { "bo_customer", "bo_contact", "customer", "contact" },
+        ["Ödünç Ver"] = new[] { "export", "next", "send" },
+        ["İade Al / Uzat"] = new[] { "import", "undo", "back" },
+        ["Rezervasyonlar"] = new[] { "bo_appointment", "calendar", "schedule" },
+        ["Cezalar"] = new[] { "bo_sale", "money", "currency", "price" },
+        ["Ana Sayfa"] = new[] { "home", "dashboard" },
+        ["Raporlar"] = new[] { "bo_report", "report", "print" },
+        ["Kitap Asistanı"] = new[] { "idea", "lightbulb", "chat" },
+        ["Personel"] = new[] { "bo_user", "employee", "user" },
+        ["Ayarlar"] = new[] { "properties", "customization", "settings" },
+        ["Çıkış Yap"] = new[] { "close", "exit", "logout" }
+    };
+
     private BarButtonItem Dugme(string baslik, ItemClickEventHandler tiklama, bool buyuk = true)
     {
         var dugme = new BarButtonItem { Caption = baslik };
         if (buyuk)
             dugme.RibbonStyle = RibbonItemStyles.Large;
+
+        if (DugmeSimgeleri.TryGetValue(baslik, out string[]? kelimeler))
+            dugme.ImageOptions.SvgImage = Simgeler.Bul(kelimeler);
+
         dugme.ItemClick += tiklama;
         _ribbon.Items.Add(dugme);
         return dugme;
